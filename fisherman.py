@@ -1,8 +1,12 @@
 import requests
-
+from bs4 import BeautifulSoup
 
 url = "https://jobs.glorri.az"
 response = requests.get(url)
 
-print(response.status_code)
-print(len(response.text))
+soup = BeautifulSoup(response.text, "html.parser")
+
+titles = soup.find_all("h3")
+
+for title in titles:
+    print(title.get_text(strip=True))
