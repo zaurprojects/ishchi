@@ -1,4 +1,3 @@
-import time
 from dataclasses import dataclass
 
 import requests
@@ -37,21 +36,3 @@ def search_glorri(word):
         found.append(Vacancy(title, company.strip(), city.strip(), url))
 
     return found
-
-search_words = ["data", "analitik", "sql", "python"]
-
-jobs = []
-seen = set()
-
-for word in search_words:
-    print("Searching:", word)
-    for job in search_glorri(word):
-        if job.url not in seen:
-            seen.add(job.url)
-            jobs.append(job)
-    time.sleep(2)
-
-for job in jobs:
-    print(job.title, "|", job.company, "|", job.city)
-
-print("Total jobs:", len(jobs))
