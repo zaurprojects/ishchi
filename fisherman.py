@@ -21,6 +21,15 @@ for link in soup.find_all("a", href=True):
     seen.add(url)
 
     h3 = link.find("h3") or link.find_previous("h3")
-    print(h3.get_text(strip=True), "|", url)
+    title = h3.get_text(strip=True)
+    next_line = h3.find_next("p").get_text(" ", strip=True)
+
+    if "●" in next_line:
+        company, city = next_line.split("●")
+    else:
+        city = next_line
+        company = h3.find_previous("p").get_text(" ", strip=True).split("●")[0]
+
+    print(title, "|", company.strip(), "|", city.strip(), "|", url)
 
 print("Total jobs:", len(seen))
