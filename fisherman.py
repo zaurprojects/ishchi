@@ -1,5 +1,14 @@
 import requests
 from bs4 import BeautifulSoup
+from dataclasses import dataclass
+
+
+@dataclass
+class Vacancy:
+    title: str
+    company: str
+    city: str
+    url: str
 
 url = "https://jobs.glorri.az"
 response = requests.get(url)
@@ -7,6 +16,7 @@ response = requests.get(url)
 soup = BeautifulSoup(response.text, "html.parser")
 
 seen = set()
+jobs = []
 
 for link in soup.find_all("a", href=True):
     href = link["href"]
@@ -30,6 +40,9 @@ for link in soup.find_all("a", href=True):
         city = next_line
         company = h3.find_previous("p").get_text(" ", strip=True).split("●")[0]
 
-    print(title, "|", company.strip(), "|", city.strip(), "|", url)
+    jobs.append(Vacancy(title, company.strip(), city.strip(), url))
 
-print("Total jobs:", len(seen))
+for job in jobs:
+    print(job.title, "|", job.company, "|", job.city)
+
+print("Total jobs:", len(jobs))
