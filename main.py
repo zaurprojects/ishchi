@@ -3,9 +3,10 @@ import time
 from glorri import search_glorri
 from storage import save_new_jobs
 from filters import matches
+from notify import send_telegram
 
 search_words = ["data", "analitik", "sql", "python"]
-keywords = ["analitik", "analyst", "sql", "python", "etl", "məlumat", "verilənlər"]
+keywords = ["data", "analitik", "analyst", "sql", "python", "etl", "məlumat", "verilənlər"]
 exclude = ["maliyyə", "biznes", "senior", "aparıcı", "böyük"]
 
 jobs = []
@@ -21,10 +22,12 @@ for word in search_words:
 
 new_jobs = save_new_jobs(jobs)
 
-shown = 0
-for job in jobs:
+for_you = []
+for job in new_jobs:
     if matches(job.title, keywords, exclude):
         print("NEW:", job.title, "|", job.company, "|", job.city)
-        shown += 1
+        for_you.append(job)
 
-print("Found:", len(jobs), "| New:", len(new_jobs), "| For you:", shown)
+send_telegram(for_you)
+
+print("Found:", len(jobs), "| New:", len(new_jobs), "| For you:", len(for_you))
