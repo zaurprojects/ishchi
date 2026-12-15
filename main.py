@@ -7,7 +7,7 @@ from notify import send_telegram
 
 search_words = ["data", "analitik", "sql", "python"]
 keywords = ["data", "analitik", "analyst", "sql", "python", "etl", "məlumat", "verilənlər"]
-exclude = ["maliyyə", "biznes", "senior", "aparıcı", "böyük", "baş"]
+exclude = ["maliyyə", "biznes", "senior", "aparıcı", "böyük", "baş", "insan resursları"]
 
 jobs = []
 seen = set()
