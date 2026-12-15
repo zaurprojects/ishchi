@@ -12,22 +12,27 @@ exclude = ["maliyyə", "biznes", "senior", "aparıcı", "böyük"]
 jobs = []
 seen = set()
 
-for word in search_words:
-    print("Searching:", word)
-    for job in search_glorri(word):
-        if job.url not in seen:
-            seen.add(job.url)
-            jobs.append(job)
-    time.sleep(2)
+def run():
+    for word in search_words:
+        print("Searching:", word)
+        for job in search_glorri(word):
+            if job.url not in seen:
+                seen.add(job.url)
+                jobs.append(job)
+        time.sleep(2)
 
-new_jobs = save_new_jobs(jobs)
+    new_jobs = save_new_jobs(jobs)
 
-for_you = []
-for job in new_jobs:
-    if matches(job.title, keywords, exclude):
-        print("NEW:", job.title, "|", job.company, "|", job.city)
-        for_you.append(job)
+    for_you = []
+    for job in new_jobs:
+        if matches(job.title, keywords, exclude):
+            print("NEW:", job.title, "|", job.company, "|", job.city)
+            for_you.append(job)
 
-send_telegram(for_you)
+    send_telegram(for_you)
+    print("Found:", len(jobs), "| New:", len(new_jobs), "| For you:", len(for_you))
+    return for_you
 
-print("Found:", len(jobs), "| New:", len(new_jobs), "| For you:", len(for_you))
+
+if __name__ == "__main__":
+    run()
