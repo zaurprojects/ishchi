@@ -1,9 +1,9 @@
 import time
 
-from glorri import search_glorri
-from storage import save_new_jobs
-from filters import matches
-from notify import send_telegram
+from ishchi.filters import matches
+from ishchi.glorri import search_glorri
+from ishchi.notify import send_telegram
+from ishchi.storage import save_new_jobs
 
 search_words = ["data", "analitik", "sql", "python"]
 keywords = ["data", "analitik", "analyst", "sql", "python", "etl", "məlumat", "verilənlər"]

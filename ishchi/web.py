@@ -2,9 +2,9 @@ import html
 
 from flask import Flask, redirect, request
 
-from filters import matches
-from main import exclude, keywords, run
-from storage import get_all_jobs, set_hidden
+from ishchi.filters import matches
+from ishchi.main import exclude, keywords, run
+from ishchi.storage import get_all_jobs, set_hidden
 
 app = Flask(__name__)
 
