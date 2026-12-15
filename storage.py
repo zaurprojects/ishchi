@@ -27,3 +27,11 @@ def save_new_jobs(jobs):
     conn.commit()
     conn.close()
     return new_jobs
+
+def get_all_jobs():
+    conn = sqlite3.connect("data/ishchi.db")
+    rows = conn.execute(
+        "SELECT title, company, city, url FROM vacancies ORDER BY rowid DESC"
+    ).fetchall()
+    conn.close()
+    return rows
