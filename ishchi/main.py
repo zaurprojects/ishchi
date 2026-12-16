@@ -4,6 +4,7 @@ from ishchi.filters import matches
 from ishchi.glorri import search_glorri
 from ishchi.notify import send_telegram
 from ishchi.storage import save_new_jobs
+from ishchi.hellojob import search_hellojob
 
 search_words = ["data", "analitik", "sql", "python"]
 keywords = ["data", "analitik", "analyst", "sql", "python", "etl", "məlumat", "verilənlər"]
@@ -15,7 +16,7 @@ seen = set()
 def run():
     for word in search_words:
         print("Searching:", word)
-        for job in search_glorri(word):
+        for job in search_glorri(word) + search_hellojob(word):
             if job.url not in seen:
                 seen.add(job.url)
                 jobs.append(job)

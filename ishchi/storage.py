@@ -1,5 +1,11 @@
 import sqlite3
 from pathlib import Path
+from ishchi.filters import normalize
+
+
+def fingerprint(job):
+    text = normalize(job.title + " " + job.company)
+    return "".join(ch for ch in text if ch.isalnum)
 
 
 def save_new_jobs(jobs):
@@ -18,11 +24,18 @@ def save_new_jobs(jobs):
     """)
     conn.execute("UPDATE vacancies SET is_new = 0")
 
+    columns = [row[1] for row in conn.execute("PRAGMA table_info(vacancies)")]
+    if "fingerprint" not in columns:
+        conn.execute("ALTER TABLE vacancies ADD COLUMN fingerprint TEXT")
+
     new_jobs = []
     for job in jobs:
+        fp = fingerprint(job)
+        if conn.execute("SELECT 1 FROM vacancies WHERE fingerprint = ?", (fp,)).fetchone():
+            continue
         cursor = conn.execute(
-            "INSERT OR IGNORE INTO vacancies (url, title, company, city) VALUES (?, ?, ?, ?)",
-            (job.url, job.title, job.company, job.city)
+            "INSERT OR IGNORE INTO vacancies (url, title, company, city, fingerprint) VALUES (?, ?, ?, ?, ?)",
+            (job.url, job.title, job.company, job.city, fp),
         )
         if cursor.rowcount == 1:
             new_jobs.append(job)

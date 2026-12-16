@@ -1,15 +1,7 @@
-from dataclasses import dataclass
-
 import requests
 from bs4 import BeautifulSoup
 
-
-@dataclass
-class Vacancy:
-    title: str
-    company: str
-    city: str
-    url: str
+from ishchi.models import Vacancy
 
 
 def search_glorri(word):
