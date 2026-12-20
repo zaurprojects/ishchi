@@ -9,6 +9,8 @@ def search_jobsearch(word):
         params={"hl": "az", "q": word},
         headers={"X-Requested-With": "XMLHttpRequest", "User-Agent": "Mozilla/5.0"},
     )
+    if response.status_code != 200 or not response.text.strip().startswith("{"):
+        raise ValueError(f"got status {response.status_code}: {response.text[:150]}")
     data = response.json()
 
     found = []

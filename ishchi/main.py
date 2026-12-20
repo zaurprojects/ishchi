@@ -31,7 +31,7 @@ def run():
 
     jobs = []
     seen = set()
-    sources = [search_glorri, search_hellojob, search_jobsearch]
+    sources = [search_glorri, search_hellojob]      # jobsearch.az now requires a guest token
 
     for word in search_words:
         log.info(f"Searching: {word}")
